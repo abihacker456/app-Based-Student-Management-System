@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Student Management</string>
+    <string name="settings">Settings</string>
+
+    <!-- Navigation -->
+    <string name="tab_dashboard">Dashboard</string>
+    <string name="tab_students">Students</string>
+    <string name="tab_courses">Courses</string>
+    <string name="tab_grades">Grades</string>
+
+    <!-- Common actions -->
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="delete">Delete</string>
+    <string name="edit">Edit</string>
+    <string name="close">Close</string>
+    <string name="confirm">Confirm</string>
+    <string name="back">Back</string>
+
+    <!-- Dashboard -->
+    <string name="welcome_back">Welcome back</string>
+    <string name="overall_average">OVERALL AVERAGE</string>
+    <string name="my_average">MY AVERAGE</string>
+    <string name="hero_placeholder">–</string>
+    <string name="grades_recorded">Across %1$d recorded grades</string>
+    <string name="students_label">Students</string>
+    <string name="courses_label">Courses</string>
+    <string name="quick_actions">Quick actions</string>
+    <string name="quick_add_student">Add student</string>
+    <string name="quick_add_course">Add course</string>
+    <string name="quick_record_grade">Record grade</string>
+    <string name="top_performer">Top performer</string>
+    <string name="no_top_student">No grades recorded yet</string>
+    <string name="no_top_student_subtitle">Record grades to see the top performer.</string>
+    <string name="local_data_title">Stored locally</string>
+    <string name="local_data_note">All data stays on this device. No account or internet connection is needed.</string>
+
+    <!-- Students -->
+    <string name="search_students">Search students…</string>
+    <string name="no_students_title">No students yet</string>
+    <string name="no_students_subtitle">Tap + to register your first student.</string>
+    <string name="no_matching_students">No students match your search.</string>
+    <string name="add_student">Add student</string>
+    <string name="register_student">Register student</string>
+    <string name="edit_student">Edit student</string>
+    <string name="delete_student">Delete student</string>
+    <string name="delete_student_message">Delete %1$s and all of their grades?</string>
+    <string name="student_id">Student ID</string>
+    <string name="full_name">Full name</string>
+    <string name="email">Email</string>
+    <string name="phone">Phone</string>
+    <string name="department">Department</string>
+    <string name="year_of_study">Year of study (1–6)</string>
+    <string name="year_format">Year %1$d</string>
+    <string name="transcript">Transcript</string>
+    <string name="no_grades_recorded">No grades recorded.</string>
+    <string name="average_label">Average</string>
+    <string name="gpa_label">GPA</string>
+    <string name="grade_label">Grade</string>
+
+    <!-- Courses -->
+    <string name="search_courses">Search courses…</string>
+    <string name="no_courses_title">No courses yet</string>
+    <string name="no_courses_subtitle">Tap + to create your first course.</string>
+    <string name="no_matching_courses">No courses match your search.</string>
+    <string name="add_course">Add course</string>
+    <string name="edit_course">Edit course</string>
+    <string name="delete_course">Delete course</string>
+    <string name="delete_course_message">Delete %1$s?</string>
+    <string name="course_code">Course code</string>
+    <string name="course_title">Course title</string>
+    <string name="credits">Credits (1–10)</string>
+    <string name="instructor">Instructor</string>
+    <string name="credits_format">%1$d credits</string>
+    <string name="no_instructor">No instructor</string>
+
+    <!-- Grades -->
+    <string name="student">Student</string>
+    <string name="course">Course</string>
+    <string name="student_average">STUDENT AVERAGE</string>
+    <string name="grades_title">Grades</string>
+    <string name="no_grades_title">No grades yet</string>
+    <string name="no_grades_subtitle">Tap + to record a grade.</string>
+    <string name="record_grade">Record grade</string>
+    <string name="record_grade_title">Record a grade</string>
+    <string name="record_grade_subtitle">Pick a student and a course, then enter the score.</string>
+    <string name="score">Score (0–100)</string>
+    <string name="semester">Semester</string>
+    <string name="save_grade">Save grade</string>
+    <string name="course_average">Course average: %1$.2f</string>
+    <string name="delete_grade">Delete grade</string>
+    <string name="delete_grade_message">Delete the %1$s grade?</string>
+    <string name="add_student_course_first">Add a student and a course first.</string>
+    <string name="grade_recorded">Grade recorded</string>
+
+    <!-- Settings -->
+    <string name="appearance">Appearance</string>
+    <string name="theme_system">Follow system</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="data">Data</string>
+    <string name="load_sample_data">Load sample data</string>
+    <string name="load_sample_subtitle">Replace everything with demo records</string>
+    <string name="clear_all_data">Clear all data</string>
+    <string name="clear_all_subtitle">Delete every student, course and grade</string>
+    <string name="about">About</string>
+    <string name="about_version">Version 1.0 · Group 2 class project</string>
+    <string name="about_local">Everything runs on this device. No account, server or internet connection is needed.</string>
+    <string name="sample_data_loaded">Sample data loaded</string>
+    <string name="data_cleared">All data cleared</string>
+    <string name="load_sample_confirm">Replace all current data with sample records?</string>
+    <string name="clear_data_confirm">Delete all students, courses and grades? This cannot be undone.</string>
+
+    <!-- User management -->
+    <string name="manage_users">Manage users</string>
+    <string name="manage_users_subtitle">Accounts and roles</string>
+    <string name="add_user">Add user</string>
+    <string name="edit_user">Edit user</string>
+    <string name="delete_user">Delete user</string>
+    <string name="delete_user_confirm">Delete the account %1$s? This cannot be undone.</string>
+    <string name="display_name">Display name</string>
+    <string name="role">Role</string>
+    <string name="linked_student">Linked student</string>
+    <string name="not_linked">Not linked</string>
+    <string name="new_password_optional">New password (leave blank to keep)</string>
+    <string name="password_min">Password (min. 6 characters)</string>
+    <string name="no_users">No users found.</string>
+    <string name="user_saved">User saved</string>
+    <string name="user_deleted">User deleted</string>
+
+    <!-- Login and account -->
+    <string name="login_subtitle">Sign in to continue</string>
+    <string name="username">Username</string>
+    <string name="password">Password</string>
+    <string name="sign_in">Sign in</string>
+    <string name="demo_accounts">Demo accounts</string>
+    <string name="demo_accounts_list">Administrator · admin / admin123\nRegistrar · registrar / registrar123\nInstructor · instructor / instructor123\nStudent · student / student123</string>
+    <string name="signed_in_as">Signed in as %1$s</string>
+    <string name="welcome_user">Welcome back, %1$s</string>
+    <string name="my_progress">My progress</string>
+    <string name="account">Account</string>
+    <string name="sign_out">Sign out</string>
+    <string name="sign_out_confirm">Sign out of this account?</string>
+</resources>
