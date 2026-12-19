@@ -26,7 +26,7 @@ public enum Role {
     }
 
     public boolean canRecordGrades() {
-        return this == ADMIN || this == REGISTRAR || this == INSTRUCTOR;
+        return this == ADMIN || this == INSTRUCTOR;
     }
 
     public boolean canResetData() {

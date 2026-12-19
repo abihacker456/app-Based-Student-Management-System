@@ -40,6 +40,7 @@
     <string name="search_students">Search students…</string>
     <string name="no_students_title">No students yet</string>
     <string name="no_students_subtitle">Tap + to register your first student.</string>
+    <string name="no_students_readonly">No student records have been added.</string>
     <string name="no_matching_students">No students match your search.</string>
     <string name="add_student">Add student</string>
     <string name="register_student">Register student</string>
@@ -63,6 +64,7 @@
     <string name="search_courses">Search courses…</string>
     <string name="no_courses_title">No courses yet</string>
     <string name="no_courses_subtitle">Tap + to create your first course.</string>
+    <string name="no_courses_readonly">No courses have been added.</string>
     <string name="no_matching_courses">No courses match your search.</string>
     <string name="add_course">Add course</string>
     <string name="edit_course">Edit course</string>
@@ -82,6 +84,8 @@
     <string name="grades_title">Grades</string>
     <string name="no_grades_title">No grades yet</string>
     <string name="no_grades_subtitle">Tap + to record a grade.</string>
+    <string name="grades_readonly">No grades have been recorded.</string>
+    <string name="student_record_missing">Your student record was not found. Contact the registrar.</string>
     <string name="record_grade">Record grade</string>
     <string name="record_grade_title">Record a grade</string>
     <string name="record_grade_subtitle">Pick a student and a course, then enter the score.</string>

@@ -40,6 +40,8 @@ import java.util.Locale;
 /** Shows a student's grades and average, and records new grades. */
 public class GradesFragment extends Fragment {
 
+    private static final String ARG_OPEN_FORM = "open_form";
+
     private SmsRepository repository;
     private AuthManager auth;
     private Spinner studentSpinner;
@@ -52,6 +54,15 @@ public class GradesFragment extends Fragment {
 
     private List<Student> studentItems = new ArrayList<>();
     private String selectedStudentId;
+
+    /** Creates the screen, optionally opening the record-grade sheet immediately. */
+    public static GradesFragment newInstance(boolean openForm) {
+        GradesFragment fragment = new GradesFragment();
+        Bundle args = new Bundle();
+        args.putBoolean(ARG_OPEN_FORM, openForm);
+        fragment.setArguments(args);
+        return fragment;
+    }
 
     /** Small holder for the empty-state views. */
     private static class LinearLayoutEmpty {
@@ -110,6 +121,11 @@ public class GradesFragment extends Fragment {
         view.findViewById(R.id.add_grade).setVisibility(
                 auth.canRecordGrades() ? View.VISIBLE : View.GONE);
         view.findViewById(R.id.add_grade).setOnClickListener(v -> showRecordDialog());
+
+        Bundle args = getArguments();
+        if (args != null && args.getBoolean(ARG_OPEN_FORM) && auth.canRecordGrades()) {
+            showRecordDialog();
+        }
     }
 
     @Override
@@ -167,8 +183,13 @@ public class GradesFragment extends Fragment {
             letterBadge.setText(R.string.hero_placeholder);
             gpaValue.setText("GPA –");
             gradeCount.setText("0");
-            empty.title.setText(R.string.no_students_title);
-            empty.subtitle.setText(R.string.add_student_course_first);
+            if (auth.isStudent()) {
+                empty.title.setText(R.string.no_grades_title);
+                empty.subtitle.setText(R.string.student_record_missing);
+            } else {
+                empty.title.setText(R.string.no_students_title);
+                empty.subtitle.setText(R.string.add_student_course_first);
+            }
             empty.container.setVisibility(View.VISIBLE);
             return;
         }
@@ -182,7 +203,9 @@ public class GradesFragment extends Fragment {
             letterBadge.setText(R.string.hero_placeholder);
             gpaValue.setText("GPA –");
             empty.title.setText(R.string.no_grades_title);
-            empty.subtitle.setText(R.string.no_grades_subtitle);
+            empty.subtitle.setText(auth.canRecordGrades()
+                    ? R.string.no_grades_subtitle
+                    : R.string.grades_readonly);
             empty.container.setVisibility(View.VISIBLE);
         } else {
             double average = repository.getStudentAverage(selectedStudentId);
@@ -199,8 +222,13 @@ public class GradesFragment extends Fragment {
                 .setTitle(R.string.delete_grade)
                 .setMessage(getString(R.string.delete_grade_message, grade.getCourseCode()))
                 .setPositiveButton(R.string.delete, (dialog, which) -> {
-                    repository.deleteGrade(grade.getStudentId(), grade.getCourseCode());
-                    refreshGrades();
+                    try {
+                        repository.deleteGrade(grade.getStudentId(), grade.getCourseCode());
+                        refreshGrades();
+                    } catch (RuntimeException e) {
+                        Toast.makeText(requireContext(), e.getMessage(),
+                                Toast.LENGTH_LONG).show();
+                    }
                 })
                 .setNegativeButton(R.string.cancel, null)
                 .show();

@@ -59,12 +59,15 @@ needed.
 | --- | :---: | :---: | :---: | :---: |
 | Manage students | Yes | Yes | View | Own record only |
 | Manage courses | Yes | Yes | View | View |
-| Record grades | Yes | Yes | Yes | No |
-| Delete grades | Yes | Yes | Yes | No |
+| Record grades | Yes | No | Yes | No |
+| Delete grades | Yes | No | Yes | No |
 | Manage users | Yes | No | No | No |
 | Reset / load demo data | Yes | No | No | No |
 
 Permissions live in the `Role` enum, so access rules are defined in one place.
+Each stakeholder only gets their own job: administrators run accounts and
+system data, registrars maintain student and course records, instructors enter
+grades, and students read their own transcript.
 
 ## Demo accounts
 

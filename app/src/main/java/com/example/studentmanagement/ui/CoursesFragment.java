@@ -25,6 +25,8 @@ import java.util.List;
 /** Add, search, edit and delete courses. */
 public class CoursesFragment extends Fragment {
 
+    private static final String ARG_OPEN_FORM = "open_form";
+
     private SmsRepository repository;
     private AuthManager auth;
     private CourseAdapter adapter;
@@ -32,6 +34,15 @@ public class CoursesFragment extends Fragment {
     private TextView emptyTitle;
     private TextView emptySubtitle;
     private EditText searchInput;
+
+    /** Creates the screen, optionally opening the add form immediately. */
+    public static CoursesFragment newInstance(boolean openForm) {
+        CoursesFragment fragment = new CoursesFragment();
+        Bundle args = new Bundle();
+        args.putBoolean(ARG_OPEN_FORM, openForm);
+        fragment.setArguments(args);
+        return fragment;
+    }
 
     @Nullable
     @Override
@@ -60,6 +71,11 @@ public class CoursesFragment extends Fragment {
         view.findViewById(R.id.add_course).setOnClickListener(v -> showForm(null));
         searchInput.addTextChangedListener(new UiUtils.SimpleTextWatcher(this::refresh));
         refresh();
+
+        Bundle args = getArguments();
+        if (args != null && args.getBoolean(ARG_OPEN_FORM) && auth.canManageCourses()) {
+            showForm(null);
+        }
     }
 
     @Override
@@ -79,7 +95,9 @@ public class CoursesFragment extends Fragment {
             emptySubtitle.setVisibility(View.GONE);
         } else {
             emptyTitle.setText(R.string.no_courses_title);
-            emptySubtitle.setText(R.string.no_courses_subtitle);
+            emptySubtitle.setText(auth.canManageCourses()
+                    ? R.string.no_courses_subtitle
+                    : R.string.no_courses_readonly);
             emptySubtitle.setVisibility(View.VISIBLE);
         }
         emptyView.setVisibility(courses.isEmpty() ? View.VISIBLE : View.GONE);
@@ -120,8 +138,9 @@ public class CoursesFragment extends Fragment {
                     try {
                         repository.deleteCourse(course.getCode());
                         refresh();
-                    } catch (IllegalStateException e) {
-                        Toast.makeText(requireContext(), e.getMessage(), Toast.LENGTH_LONG).show();
+                    } catch (RuntimeException e) {
+                        Toast.makeText(requireContext(), e.getMessage(),
+                                Toast.LENGTH_LONG).show();
                     }
                 })
                 .setNegativeButton(R.string.cancel, null)
@@ -149,6 +168,7 @@ public class CoursesFragment extends Fragment {
                 .setPositiveButton(R.string.save, null)
                 .setNegativeButton(R.string.cancel, null)
                 .create();
+        dialog.setCanceledOnTouchOutside(false);
 
         dialog.setOnShowListener(d -> dialog.getButton(AlertDialog.BUTTON_POSITIVE)
                 .setOnClickListener(v -> {

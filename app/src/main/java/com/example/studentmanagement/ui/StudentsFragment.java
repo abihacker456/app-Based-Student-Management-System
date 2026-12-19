@@ -31,6 +31,8 @@ import java.util.Locale;
 /** Register, search, inspect, edit and delete students. */
 public class StudentsFragment extends Fragment {
 
+    private static final String ARG_OPEN_FORM = "open_form";
+
     private SmsRepository repository;
     private AuthManager auth;
     private StudentAdapter adapter;
@@ -38,6 +40,15 @@ public class StudentsFragment extends Fragment {
     private TextView emptyTitle;
     private TextView emptySubtitle;
     private EditText searchInput;
+
+    /** Creates the screen, optionally opening the registration form immediately. */
+    public static StudentsFragment newInstance(boolean openForm) {
+        StudentsFragment fragment = new StudentsFragment();
+        Bundle args = new Bundle();
+        args.putBoolean(ARG_OPEN_FORM, openForm);
+        fragment.setArguments(args);
+        return fragment;
+    }
 
     @Nullable
     @Override
@@ -66,6 +77,11 @@ public class StudentsFragment extends Fragment {
         view.findViewById(R.id.add_student).setOnClickListener(v -> showForm(null));
         searchInput.addTextChangedListener(new UiUtils.SimpleTextWatcher(this::refresh));
         refresh();
+
+        Bundle args = getArguments();
+        if (args != null && args.getBoolean(ARG_OPEN_FORM) && auth.canManageStudents()) {
+            showForm(null);
+        }
     }
 
     @Override
@@ -85,7 +101,9 @@ public class StudentsFragment extends Fragment {
             emptySubtitle.setVisibility(View.GONE);
         } else {
             emptyTitle.setText(R.string.no_students_title);
-            emptySubtitle.setText(R.string.no_students_subtitle);
+            emptySubtitle.setText(auth.canManageStudents()
+                    ? R.string.no_students_subtitle
+                    : R.string.no_students_readonly);
             emptySubtitle.setVisibility(View.VISIBLE);
         }
         emptyView.setVisibility(students.isEmpty() ? View.VISIBLE : View.GONE);
@@ -171,8 +189,13 @@ public class StudentsFragment extends Fragment {
                 .setTitle(R.string.delete_student)
                 .setMessage(getString(R.string.delete_student_message, student.getName()))
                 .setPositiveButton(R.string.delete, (dialog, which) -> {
-                    repository.deleteStudent(student.getId());
-                    refresh();
+                    try {
+                        repository.deleteStudent(student.getId());
+                        refresh();
+                    } catch (RuntimeException e) {
+                        Toast.makeText(requireContext(), e.getMessage(),
+                                Toast.LENGTH_LONG).show();
+                    }
                 })
                 .setNegativeButton(R.string.cancel, null)
                 .show();
@@ -203,6 +226,7 @@ public class StudentsFragment extends Fragment {
                 .setPositiveButton(R.string.save, null)
                 .setNegativeButton(R.string.cancel, null)
                 .create();
+        dialog.setCanceledOnTouchOutside(false);
 
         dialog.setOnShowListener(d -> dialog.getButton(AlertDialog.BUTTON_POSITIVE)
                 .setOnClickListener(v -> {

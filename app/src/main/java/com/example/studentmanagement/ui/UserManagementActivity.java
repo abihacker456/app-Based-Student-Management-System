@@ -162,6 +162,7 @@ public class UserManagementActivity extends AppCompatActivity {
             builder.setNeutralButton(R.string.delete, null);
         }
         AlertDialog dialog = builder.create();
+        dialog.setCanceledOnTouchOutside(false);
 
         dialog.setOnShowListener(d -> {
             dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {

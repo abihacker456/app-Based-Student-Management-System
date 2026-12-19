@@ -87,11 +87,11 @@ public class DashboardFragment extends Fragment {
                 .setVisibility(auth.canRecordGrades() ? View.VISIBLE : View.GONE);
 
         view.findViewById(R.id.quick_add_student).setOnClickListener(v ->
-                ((MainActivity) requireActivity()).selectTab(1));
+                ((MainActivity) requireActivity()).selectTab(1, true));
         view.findViewById(R.id.quick_add_course).setOnClickListener(v ->
-                ((MainActivity) requireActivity()).selectTab(2));
+                ((MainActivity) requireActivity()).selectTab(2, true));
         view.findViewById(R.id.quick_record_grade).setOnClickListener(v ->
-                ((MainActivity) requireActivity()).selectTab(3));
+                ((MainActivity) requireActivity()).selectTab(3, true));
     }
 
     @Override

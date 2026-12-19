@@ -6,6 +6,7 @@ import android.content.SharedPreferences;
 import com.example.studentmanagement.model.Course;
 import com.example.studentmanagement.model.Grade;
 import com.example.studentmanagement.model.Student;
+import com.example.studentmanagement.service.AuthManager;
 import com.example.studentmanagement.service.CourseManager;
 import com.example.studentmanagement.service.GradeManager;
 import com.example.studentmanagement.service.StudentManager;
@@ -33,6 +34,7 @@ public final class SmsRepository {
     private static SmsRepository instance;
 
     private final SharedPreferences preferences;
+    private final AuthManager auth;
     private final StudentManager students = new StudentManager();
     private final CourseManager courses = new CourseManager();
     private final GradeManager grades = new GradeManager(courses);
@@ -46,6 +48,7 @@ public final class SmsRepository {
 
     private SmsRepository(Context context) {
         preferences = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
+        auth = AuthManager.getInstance(context);
         load();
     }
 
@@ -66,6 +69,7 @@ public final class SmsRepository {
     }
 
     public Student registerStudent(Student student) {
+        requireCanManageStudents();
         Student saved = students.register(student);
         save();
         return saved;
@@ -73,6 +77,7 @@ public final class SmsRepository {
 
     public Student updateStudent(String id, String name, String email, String phone,
                                  String department, Integer yearOfStudy, Boolean active) {
+        requireCanManageStudents();
         Student saved = students.update(id, name, email, phone, department, yearOfStudy, active);
         save();
         return saved;
@@ -80,6 +85,7 @@ public final class SmsRepository {
 
     /** Deletes a student together with all of their grades. */
     public void deleteStudent(String id) {
+        requireCanManageStudents();
         students.delete(id);
         grades.deleteByStudent(id);
         save();
@@ -102,12 +108,14 @@ public final class SmsRepository {
     }
 
     public Course registerCourse(Course course) {
+        requireCanManageCourses();
         Course saved = courses.register(course);
         save();
         return saved;
     }
 
     public Course updateCourse(String code, String title, Integer credits, String instructor) {
+        requireCanManageCourses();
         Course saved = courses.update(code, title, credits, instructor);
         save();
         return saved;
@@ -115,6 +123,7 @@ public final class SmsRepository {
 
     /** Deletes a course, unless grades still reference it. */
     public void deleteCourse(String code) {
+        requireCanManageCourses();
         if (grades.hasGradesForCourse(code)) {
             throw new IllegalStateException(
                     "This course has recorded grades. Delete those grades first.");
@@ -128,6 +137,7 @@ public final class SmsRepository {
     // ------------------------------------------------------------------
 
     public Grade recordGrade(String studentId, String courseCode, double score, String semester) {
+        requireCanChangeGrades();
         Grade saved = grades.record(studentId, courseCode, score, semester);
         save();
         return saved;
@@ -146,6 +156,7 @@ public final class SmsRepository {
     }
 
     public boolean deleteGrade(String studentId, String courseCode) {
+        requireCanChangeGrades();
         boolean removed = grades.delete(studentId, courseCode);
         if (removed) {
             save();
@@ -216,6 +227,7 @@ public final class SmsRepository {
 
     /** Replaces everything with a small set of demo records. */
     public void replaceWithSampleData() {
+        requireCanResetData();
         students.clear();
         courses.clear();
         grades.clear();
@@ -242,6 +254,7 @@ public final class SmsRepository {
 
     /** Removes every student, course and grade. */
     public void clearAllData() {
+        requireCanResetData();
         students.clear();
         courses.clear();
         grades.clear();
@@ -250,6 +263,37 @@ public final class SmsRepository {
 
     private int creditsOf(String courseCode) {
         return courses.findByCode(courseCode).map(Course::getCredits).orElse(1);
+    }
+
+    // ------------------------------------------------------------------
+    // Authorization (defense in depth: the UI also hides these actions)
+    // ------------------------------------------------------------------
+
+    private void requireCanManageStudents() {
+        if (!auth.canManageStudents()) {
+            throw new SecurityException(
+                    "Only administrators and registrars can manage student records.");
+        }
+    }
+
+    private void requireCanManageCourses() {
+        if (!auth.canManageCourses()) {
+            throw new SecurityException(
+                    "Only administrators and registrars can manage courses.");
+        }
+    }
+
+    private void requireCanChangeGrades() {
+        if (!auth.canRecordGrades()) {
+            throw new SecurityException(
+                    "Only administrators and instructors can change grades.");
+        }
+    }
+
+    private void requireCanResetData() {
+        if (!auth.canResetData()) {
+            throw new SecurityException("Only administrators can change system data.");
+        }
     }
 
     // ------------------------------------------------------------------

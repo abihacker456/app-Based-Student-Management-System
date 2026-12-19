@@ -125,6 +125,7 @@ public final class AuthManager {
     /** Creates an account. Only reachable from the admin-only user screen. */
     public User addUser(String username, String displayName, Role role,
                         String linkedStudentId, String password) {
+        requireCanManageUsers();
         String key = normalizeUsername(username);
         if (key.isEmpty()) {
             throw new IllegalArgumentException("Username cannot be empty.");
@@ -149,6 +150,7 @@ public final class AuthManager {
     /** Changes display name, role or student link. Username and password stay unchanged. */
     public User updateUser(String username, String displayName, Role role,
                            String linkedStudentId) {
+        requireCanManageUsers();
         String key = normalizeUsername(username);
         User existing = users.get(key);
         if (existing == null) {
@@ -176,6 +178,7 @@ public final class AuthManager {
     }
 
     public void changePassword(String username, String newPassword) {
+        requireCanManageUsers();
         String key = normalizeUsername(username);
         User existing = users.get(key);
         if (existing == null) {
@@ -192,6 +195,7 @@ public final class AuthManager {
     }
 
     public void deleteUser(String username) {
+        requireCanManageUsers();
         String key = normalizeUsername(username);
         User existing = users.get(key);
         if (existing == null) {
@@ -216,6 +220,13 @@ public final class AuthManager {
             }
         }
         return count;
+    }
+
+    /** Defense in depth: the UI hides these actions, the service also rejects them. */
+    private void requireCanManageUsers() {
+        if (!canManageUsers()) {
+            throw new SecurityException("Only administrators can manage user accounts.");
+        }
     }
 
     private static String normalizeUsername(String username) {

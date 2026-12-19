@@ -82,8 +82,16 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
-    /** Switches the visible section; also used by the dashboard shortcuts. */
+    /** Switches the visible section. */
     public void selectTab(int tab) {
+        selectTab(tab, false);
+    }
+
+    /**
+     * Switches the visible section; when {@code openForm} is true the target
+     * screen immediately opens its add form (or record sheet).
+     */
+    public void selectTab(int tab, boolean openForm) {
         if (tab == 1 && auth.isStudent()) {
             tab = 0;
         }
@@ -91,13 +99,13 @@ public class MainActivity extends AppCompatActivity {
         Fragment fragment;
         switch (tab) {
             case 1:
-                fragment = new StudentsFragment();
+                fragment = openForm ? StudentsFragment.newInstance(true) : new StudentsFragment();
                 break;
             case 2:
-                fragment = new CoursesFragment();
+                fragment = openForm ? CoursesFragment.newInstance(true) : new CoursesFragment();
                 break;
             case 3:
-                fragment = new GradesFragment();
+                fragment = openForm ? GradesFragment.newInstance(true) : new GradesFragment();
                 break;
             default:
                 fragment = new DashboardFragment();
